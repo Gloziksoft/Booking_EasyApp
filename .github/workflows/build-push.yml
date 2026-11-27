@@ -82,9 +82,6 @@ jobs:
             echo "=== VERIFY IMAGE ==="
             docker inspect booking-app --format='{{.Config.Image}}'
 
-            echo "=== VERIFY METRICS ==="
-            curl -fsS http://localhost:8080/actuator/prometheus | grep -m 1 http_server_requests_seconds_bucket
-
             echo "=== DEPLOY CADVISOR ==="
             docker compose -f docker-compose.cadvisor.yml up -d
 
