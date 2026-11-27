@@ -28,12 +28,16 @@ public class OfferController {
     @GetMapping
     public String listOffers(Model model,
                              @RequestParam(defaultValue = "0") int page,
-                             @RequestParam(defaultValue = "12") int size,
+                             @RequestParam(defaultValue = "24") int size,
                              @RequestParam(required = false) ServiceType serviceType) {
 
         Page<OfferDTO> offerPage = (serviceType != null)
                 ? offerService.findAllByServiceType(serviceType, PageRequest.of(page, size))
                 : offerService.findAll(PageRequest.of(page, size));
+
+        System.out.println("RESULT SIZE: " + offerPage.getContent().size());
+        System.out.println("TOTAL ELEMENTS: " + offerPage.getTotalElements());
+        System.out.println("TOTAL PAGES: " + offerPage.getTotalPages());
 
         model.addAttribute("offers", offerPage.getContent());
         model.addAttribute("currentPage", offerPage.getNumber());

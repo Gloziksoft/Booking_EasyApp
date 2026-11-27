@@ -27,6 +27,13 @@ header nav ul li a {
     transition: color 0.3s ease;
 }
 
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
 header nav ul li a:hover {
     color: #ffd700;
 }

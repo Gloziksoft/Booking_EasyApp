@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout.html :: head}"></head>
 
 <body class="d-flex flex-column min-vh-100 bg-light">
@@ -41,7 +40,7 @@
                     <span th:text="${#temporals.format(reservation.endDateTime, 'dd.MM.yyyy HH:mm')}">08.09.2025 10:00</span>
                 </li>
                 <li class="list-group-item"><strong>Rezervoval:</strong>
-                    <span th:text="${reservation.userFirstName} + ' ' + ${reservation.userLastName}">Meno Priezvisko</span>
+                    <span th:text="${reservation.userFirstName + ' ' + reservation.userLastName}">Meno Priezvisko</span>
                     (<span th:text="${reservation.userEmail}">email@example.com</span>)
                 </li>
                 <li class="list-group-item"><strong>Dospelí:</strong> <span th:text="${reservation.adults}">0</span>
