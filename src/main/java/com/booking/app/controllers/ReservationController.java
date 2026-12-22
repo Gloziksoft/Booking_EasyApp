@@ -170,9 +170,9 @@ public class ReservationController {
         return "redirect:/reservations";
     }
 
-//    @ExceptionHandler(NoSuchElementException.class)
-//    public String handleNotFound(RedirectAttributes redirectAttributes) {
-//        redirectAttributes.addFlashAttribute("error", "Reservation not found.");
-//        return "redirect:/reservations";
-//    }
+    @ExceptionHandler(NoSuchElementException.class)
+    public String handleNotFound(RedirectAttributes redirectAttributes) {
+        redirectAttributes.addFlashAttribute("error", "Reservation not found.");
+        return "redirect:/reservations";
+    }
 }
